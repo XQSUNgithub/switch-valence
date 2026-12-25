@@ -1,0 +1,5 @@
+rule,free,first6,opportunities,next_same
+fixed,30,15,27,22
+alternate,42,20,38,35
+cycle,11,7,11,5
+random,37,18,34,30
