@@ -1,6 +1,6 @@
 # Does repetition signal positive valence?
 
-**XQSUNgithub · CUHK-Shenzhen NLP final project · Experiment 2 pilot**
+**X.S., Y.M. and M.C. · CUHK-Shenzhen NLP final project · Experiment 2 pilot**
 
 [Read the report](paper/neurips_2024.pdf) · [First-person replay](results/S05.mp4) · [Observed choices](results/events.csv) · [Analysis protocol](PROTOCOL.md) · [Colab notebook](https://colab.research.google.com/github/XQSUNgithub/switch-valence/blob/main/colab.ipynb)
 
@@ -105,3 +105,11 @@ The main run used [be99ff8](https://github.com/XQSUNgithub/switch-valence/tree/b
 * We adapted [Sofroniew et al.](https://arxiv.org/abs/2604.07729) to six story concepts. The signed direction contrasts joy and satisfaction against frustration and disappointment. We average from token 50 onward for stories and over the final eight prompt tokens for gameplay. Block 24 of 36 is primary. Scores use the signed training texts' standard deviation.
 * The primary contrast weights eligible sessions equally. The 95% descriptive intervals resample sessions 20,000 times, using seed 9431. The shuffled probes use seed 3713. The 110 transitions are dependent. See [protocol and amendments](PROTOCOL.md) and [archive documentation](DATA.md).
 * [Source and measurement provenance](DATA.md) includes the upstream Mesa Island license. Model weights and the Clawblox executable are downloaded from their publishers. The project grew out of the CUHK-Shenzhen Fall 2026 NLP course. The paper includes the contribution and generative AI use statements.
+
+## Contributions
+
+* **X.S.** formulated the question linking repetition to valence and designed the four-switch task and the narrative-based probe (Section 3).
+* **Y.M.** analyzed repeat rates against two behavioral baselines and evaluated the effect of resetting the lamps at matched decision histories (Table 1).
+* **M.C.** compared scores before and after each action, assessed sensitivity to the change at press 4 and visualized the results (Figure 3 and Table 2).
+
+The [report](paper/neurips_2024.pdf) describes the use of generative AI separately.
