@@ -17,19 +17,38 @@ When a vision–language agent repeatedly chooses the same switch without an ext
 | Observed excess over reordering | +1.97 pp | Session bootstrap interval −0.91 to +6.36 pp |
 | Mean probability of choosing the previous lane | 85.01% | 35.05% with the latest two lamp images reset |
 | Held-out signed text | 32/32, AUC 1.00 | Median shuffled-direction AUC 0.525 |
-| Constant-lane runs, press 12 minus press 1 | +0.0495 text SD | All seven ended higher. No run rose monotonically |
+| Press 12 minus press 1, post hoc | +0.0495 text SD in 7 constant sessions | +0.0572 in 3 mixed sessions. All 10 ended higher |
 | Mixed runs, mean change after repeats | −0.0075 text SD | +0.0127 after switches, a difference of −0.0201 |
 | Mixed runs, pre-choice repeat minus switch | +0.0174 text SD | After feedback the difference was −0.0027 |
+| Omit only the transition into press 4, post hoc | −0.0114 text SD | 43.5% smaller in magnitude than the full −0.0201 contrast |
 
 **Interpretation.** Most repeats came from strong lane concentration. The latest visual feedback changed the policy substantially. The temporal pattern gives no clear evidence for a positive emotional response to repetition. Only S01, S05 and S09 had both event types (15 repeats and 18 switches). The other seven contributed 77 repeats and no switches. Of 256 label-shuffled directions, 117 yielded an absolute change contrast at least as large as the valence probe. The projection measures alignment with a narrative contrast. It cannot establish subjective experience.
 
 ![Every free choice and the visual feedback control](results/choices.png)
 
-![Seven uninterrupted runs and the three within-session contrasts](results/probe.png)
+## Why the scores rose while the relative change was negative
+
+The first-to-last comparison sums all changes in a session. The repeat-minus-switch contrast compares two event means within the same session. S05 rose by 0.0899 SD overall, yet its average repeat gained less than its average switch. The scores below are means within each action type, averaged equally across S01, S05 and S09.
+
+| Action taken | Before choice | After feedback | Mean change |
+| --- | ---: | ---: | ---: |
+| Repeat (15) | −0.1435 | −0.1509 | −0.0075 |
+| Switch (18) | −0.1609 | −0.1482 | +0.0127 |
+| Repeat minus switch | +0.0174 | −0.0027 | −0.0201 |
+
+The initial gap largely disappeared after feedback. The difference in changes equals the after-feedback gap minus the pre-choice gap. Differences use unrounded values. These associations cannot show whether the state influenced the choice or whether an action caused a change in affect.
+
+![The shaded band shows press 3 to 4. Scores differed before the choice and nearly converged after feedback.](results/probe.png)
+
+**Press 4 sensitivity, post hoc.** Scores rose in all ten sessions between the third and fourth free presses. Seven constant sessions repeated (+0.0251 SD on average). All three mixed sessions switched (+0.0475 SD). Dropping only these three switches from the paired analysis kept 15 repeats and 15 switches. The mean change for switches fell to +0.0039 SD. The pre-choice gap remained positive (+0.0151 SD) and the small after-feedback gap changed sign (+0.0037 SD). The difference in changes remained negative (−0.0114 SD) and fell in magnitude by 43.5%. The recorded histories and all subsequent changes are unchanged. The fourth press was selected after inspecting the data. Timing and action cannot be separated at that step in the mixed sessions.
+
+[Detailed numbers](results/timing.json) · [CSV-only analysis](src/timing.py) · [Analysis decisions](PROTOCOL.md)
 
 The post hoc order check changed the final guided actions from 2,1 to 1,2. The ten first choices changed from ten 1s to seven 1s and three 3s. No new free action was executed in this check. It changes recency and camera pose together. An exploratory activation-addition run was stopped early to conserve compute. Its partial results are excluded. The released notebook runs only the completed protocol and order check.
 
 ## Reproduce the paper on CPU
+
+For the temporal analysis alone, run `python src/timing.py` at the repository root. It needs only Python's standard library and [events.csv](results/events.csv). The command `python src/figures.py --probe-only` redraws Figure 3 with the analysis dependencies. Neither command runs the agent or simulator.
 
 Use a fresh clone and Python 3.9–3.12. Python 3.9 with the pinned NumPy, OpenCV and Matplotlib versions was used to validate the analysis. No accelerator, model download or account is needed for this workflow.
 
@@ -50,7 +69,7 @@ For **Tables 1 and 2 only**, install NumPy 2.0.2 and run `python src/reproduce.p
 | Report item | File |
 | --- | --- |
 | Behavioral baselines, reset ablation and text calibration | [summary.json](results/summary.json), [counts.csv](results/counts.csv) |
-| Per-session inputs to Table 2 | [sessions.csv](results/sessions.csv), [streaks.json](results/streaks.json) |
+| Table 2, before/after means and press 4 sensitivity | [sessions.csv](results/sessions.csv), [streaks.json](results/streaks.json), [timing.json](results/timing.json) |
 | Scores before and after each action, six concept changes | [events.csv](results/events.csv), [streaks.csv](results/streaks.csv) |
 | Layer and label controls | [layers.csv](results/layers.csv), [controls.csv](results/controls.csv), [concepts.csv](results/concepts.csv) |
 | Paired order diagnostic | [order.csv](results/order.csv), [order.json](results/order.json) |
