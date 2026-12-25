@@ -6,6 +6,7 @@ from analyze import ROOT,analyze
 from archive import unpack
 from order_analysis import order_analysis
 from streaks import summarize
+from timing import write_timing
 
 def main():
     p=argparse.ArgumentParser()
@@ -38,5 +39,14 @@ def main():
     print('\nTable 2 (training-text SD)')
     for k in ['mixed_repeat_delta','mixed_switch_delta','mixed_delta_diff']:
         print(f"{k:23s} {streak[k]['mean']:+.4f}")
+    timing = write_timing(out)
+    assert timing['constant']['step4_rises'] == 7 and timing['mixed']['step4_rises'] == 3
+    assert timing['constant']['step4_switches'] == 0 and timing['mixed']['step4_switches'] == 3
+    assert np.isclose(timing['mixed']['mean_change'], 0.0571573725)
+    for measure in ('pre','post','delta'):
+        assert np.isclose(timing['all_transitions']['repeat_minus_switch'][measure],
+                          main[measure + '_diff']['mean'])
+    assert np.isclose(timing['omit_step4_post_hoc']['repeat_minus_switch']['delta'], -0.0113734420)
+    assert np.isclose(timing['magnitude_reduction_percent'], 43.53401717)
     print('Reference checks passed. See',out)
 if __name__=='__main__':main()

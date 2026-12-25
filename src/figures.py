@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
 from PIL import Image
 from analyze import ROOT
+from timing import load_events, timing
 res=ROOT/'results'
 out=ROOT/'paper'
 def read(f):
@@ -58,38 +59,55 @@ def results():
     b.legend(loc='upper left',bbox_to_anchor=(.02,-.25),ncol=2,frameon=False,handletextpad=.25,columnspacing=.75,borderaxespad=0)
     save(fig,'choices')
 def probe():
-    same=read('streaks')
-    y=np.array([[float(r['t'+str(t)]) for t in range(1,13)] for r in same])
-    x=np.arange(1,13)
-    mix=[r for r in read('sessions') if 0<int(r['repeats'])<11]
-    fig,(a,b)=plt.subplots(1,2,figsize=(6.25,2.05),gridspec_kw={'width_ratios':[1.14,1],'wspace':.37})
-    a.plot(x,y.T,color='#8CB9BD',lw=.88,alpha=.8)
-    a.plot(x,y.mean(0),color=teal,lw=1.9,marker='o',ms=3)
-    a.set_xticks([1,3,5,7,9,12])
-    a.set_xlabel('Free press')
+    """Show the same ten time courses and separate before/after comparisons."""
+    data = load_events(res/'events.csv')
+    summary = timing(res/'events.csv')
+    fig, (a,b) = plt.subplots(1,2,figsize=(6.4,2.04),
+                             gridspec_kw={'width_ratios':[1.26,1],'wspace':.31})
+    a.set_title('A   Scores across free presses',loc='left')
     a.set_ylabel('Score (text SD)')
-    a.set_title('A   Repeated one lane throughout',loc='left',size=8.1)
-    a.grid(axis='y',color=grid,lw=.55)
-    colors=['#4076A0',teal,red]
-    b.axvline(0,color='#9DADB5',lw=.86)
-    offsets=np.arange(len(mix))-(len(mix)-1)/2
-    for i,field in enumerate(['pre_diff','post_diff','delta_diff']):
-        vals=[float(r[field]) for r in mix]
-        b.scatter(vals,i+offsets*.12,s=18,color=colors[i],edgecolor='white',lw=.4)
-        b.scatter(np.mean(vals),i,marker='D',color=ink,s=23,zorder=6,edgecolor='white',lw=.4)
-    b.set_yticks([0,1,2],['Before','After','Change'])
-    b.set_ylim(2.45,-.45)
-    b.set_xticks([-.03,0,.03],['−.03','0','+.03'])
-    b.set_xlim(-.038,.034)
-    b.set_xlabel('Repeat − switch (text SD)')
-    b.set_title('B   Mixed choices',loc='left')
-    b.grid(axis='y',color=grid,lw=.55,zorder=0)
-    b.set_axisbelow(True)
+    a.axvspan(3,4,color='#EAE2CC',alpha=.8,lw=0,zorder=0)
+    a.text(3.5,-.109,'3→4',ha='center',va='top',size=7.4,color='#775C20')
+    for key,label,color,marker,style in [('constant','One lane',teal,'o','-'),
+                                         ('mixed','Mixed','#435DA4','s','--')]:
+        ids = summary[key]['sessions']
+        scores = np.array([[r['post'] for r in data[sid]] for sid in ids])
+        a.plot(range(1,13),scores.mean(axis=0),lw=1.55,marker=marker,ms=3.3,
+               ls=style,color=color,label=f'{label} ({len(ids)})')
+    a.set_xticks([1,2,3,4,5,6,7,8,9,10,11,12])
+    a.tick_params(axis='x',labelsize=7)
+    a.set_xlim(.55,12.45)
+    a.set_yticks([-.20,-.18,-.16,-.14,-.12])
+    a.set_ylim(-.209,-.106)
+    a.set_axisbelow(True)
+    a.grid(axis='y',color=grid,lw=.58)
+    a.legend(loc='upper center',bbox_to_anchor=(.5,-.14),ncol=2,frameon=False,
+             handlelength=1.55,columnspacing=1.25,handletextpad=.47,fontsize=7.7)
+    b.set_title('B   Scores by action',loc='left')
+    b.set_ylim(-.166,-.1375)
+    b.set_xlim(-.48,1.48)
+    b.set_xticks([0,1],['Before choice','After feedback'],size=7.6)
+    b.set_yticks([])
+    b.spines['left'].set_visible(False)
+    for key,label,color,symbol,style in [('repeat','Repeat',ink,'o','-'),('switch','Switch',red,'D','--')]:
+        row = summary['all_transitions'][key]
+        vals = [row['pre'],row['post']]
+        b.plot([0,1],vals,lw=1.7,color=color,marker=symbol,ms=4.5,ls=style,
+               label=f"{label} ({row['n']})")
+        for j,v in enumerate(vals):
+            b.text(j+(-.065 if not j else .065),v,f'{v:.4f}'.replace('-','−'),
+                   color=color,va='center',ha='right' if not j else 'left',size=7.4)
+    b.legend(loc='upper center',bbox_to_anchor=(.5,-.14),ncol=2,frameon=False,
+             handlelength=1.38,columnspacing=.92,handletextpad=.4,fontsize=7.7)
     save(fig,'probe')
+
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument("--data",type=Path,default=ROOT/"runs/reference/pilot")
-    base=p.parse_args().data
-    views()
-    results()
+    p.add_argument("--probe-only",action="store_true",help="regenerate Figure 3 from the recorded CSV alone")
+    base_args=p.parse_args()
+    base=base_args.data
+    if not base_args.probe_only:
+        views()
+        results()
     probe()
