@@ -54,12 +54,12 @@ We constructed six endings for each of 24 neutral English contexts. The intended
 \]
 Curiosity and confusion were left unsigned. For decision prompts we averaged the last eight token states, including the fixed reply cue, and projected that average onto $v$. We standardized the projection using the mean and standard deviation of the four signed training classes together. A positive change means movement toward the positive narrative pole. The text and game readouts use different tokens and modalities, so a game score of zero is not a verified neutral state.
 
-\paragraph{Two temporal comparisons.}
-Let $a_t$ denote free press $t$, and $s_t$ the score after the resulting feedback. The initial $s_0$ follows guided practice. For $t=2,\ldots,12$, let $R_t=\mathbf{1}[a_t=a_{t-1}]$ and $d_t=s_t-s_{t-1}$. Our primary estimate averages within-session differences
+\paragraph{Separating the starting score from the response.}
+Let $s_t$ denote the score after feedback from free press $a_t$. The same state $s_{t-1}$ that follows press $t-1$ precedes the sampling of $a_t$. For $t=2,\ldots,12$, let $R_t=\mathbf{1}[a_t=a_{t-1}]$ and $d_t=s_t-s_{t-1}$. In session $i$ our primary contrast is
 \[
  D_i=\operatorname{mean}_{t:R_t=1}d_t-\operatorname{mean}_{t:R_t=0}d_t .
 \]
-The prospective comparison replaces $d_t$ by $s_{t-1}$. A session contributes to either contrast only if it contains both types of transition. We include the final observation in the change score without sampling an extra action. Each successive prompt adds the action and its observations to the context, so the change can reflect memory and prompt length as well as sensory feedback.
+We average $D_i$ equally across sessions with both repeats and switches. Replacing $d_t$ by $s_{t-1}$ or $s_t$ yields the corresponding before-choice and after-feedback gaps. We group observations by the action actually sampled. The last readout follows press 12 without sampling another action. A separate post hoc summary compares $s_{12}$ with $s_1$ within every session.
 
 \section{Experimental setup}
 \paragraph{Evaluation data and policy.}

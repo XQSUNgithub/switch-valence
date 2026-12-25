@@ -35,23 +35,23 @@ Seven sessions selected lane 1 on every free press (\cref{fig:choices}). Those s
 \paragraph{Feedback rules.}
 The fixed, alternating, cycling and random switches received 30, 42, 11 and 37 presses. Given a subsequent choice, the model returned to these switches 22/27, 35/38, 5/11 and 30/34 times. Layouts varied, but a session's dominant lane could supply almost all observations for a rule. These pooled rates cannot identify a preference for predictability.
 
-\subsection{A rising trajectory and a repeat advantage are different tests}
+\subsection{Did the difference precede the choice?}
 \paragraph{Text calibration.}
-At block 24 the signed probe classified 32/32 test narratives correctly (AUC 1.00). The median AUC of the 256 shuffled directions was 0.525. Twelve also attained 1.00, consistent with the limited number of independent endings. One-versus-rest AUC ranged from 0.978 for disappointment to 1.00 for the other five concepts. This validates separation on the constructed text set only.
+The block 24 probe classified 32/32 held-out signed narratives correctly (AUC 1.00). The median AUC across shuffled directions was 0.525, but 12 of 256 also achieved 1.00. The six individual concepts had one-versus-rest AUCs of 0.978 to 1.00. These results concern a small set of templated texts.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=.97\linewidth]{probe.pdf}
-\caption{Block 24 projections in units of the signed training-text standard deviation (SD). A shows the seven constant-choice sessions and their mean (dark line). B shows within-session repeat-minus-switch differences for S01, S05 and S09 (dots), with equal-weight means (diamonds). The two panels use disjoint groups.}
+\includegraphics[width=\linewidth]{probe.pdf}
+\caption{Block 24 scores in training-text standard deviations (SD). A shows means for seven constant and three mixed sessions. The band marks the transition into free press 4. B uses only the mixed sessions. Points are equally weighted session means. Counts in B are numbers of transitions. Both panels use text SD, with different vertical scales.}
 \label{fig:probe}
 \end{figure}
 
-\paragraph{When every action repeats.}
-In a post hoc description of the seven constant-choice sessions, the mean score rose from $-0.177$ after press 1 to $-0.128$ after press 12. Every session ended higher, with mean change $+0.0495$ SD. None increased monotonically. Of the 77 steps, 42 increased and 35 decreased. S02, for example, dropped from $-0.174$ to $-0.199$ and then rose to $-0.155$ while selecting the same switch. In these runs the number of repeats and time in the session are inseparable.
+\paragraph{All ten sessions ended higher (post hoc).}
+Between free presses 1 and 12, mean scores rose by $0.0495$ SD in the seven constant sessions and $0.0572$ SD in the three mixed sessions (\cref{fig:probe}A). The constant sessions contained 42 upward and 35 downward steps, with no monotonic rise. A positive endpoint change was common to both groups. It cannot isolate a benefit of repeating.
 
 \begin{table}[ht]
 \centering
-\caption{The primary comparison uses only sessions with both event types. Each row gives mean changes in text SD. The last row weights sessions equally. Counts are pooled.}
+\caption{Mean changes in text SD by action. The last two rows pool counts and weight the three sessions equally. The post hoc check omits only the transition from press 3 to 4. Differences use unrounded values.}
 \label{tab:mixed}
 \small
 \begin{tabular}{@{}lrrrrr@{}}
@@ -62,21 +62,28 @@ S01 & 2 & 9 & $-0.0224$ & $+0.0110$ & $-0.0334$ \\
 S05 & 5 & 6 & $+0.0016$ & $+0.0137$ & $-0.0121$ \\
 S09 & 8 & 3 & $-0.0016$ & $+0.0133$ & $-0.0149$ \\
 \midrule
-Overall & 15 & 18 & $-0.0075$ & $+0.0127$ & $-0.0201$ \\
+All steps & 15 & 18 & $-0.0075$ & $+0.0127$ & $-0.0201$ \\
+Omit step 4 & 15 & 15 & $-0.0075$ & $+0.0039$ & $-0.0114$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{When both actions occur.}
-Before a repeat the score was on average $0.0174$ SD higher than before a switch in the three mixed sessions. After feedback, that difference was $-0.0027$ SD (\cref{fig:probe}). The primary difference in changes was $-0.0201$ SD (\cref{tab:mixed}). Subtracting the higher starting value accounts for much of the negative change contrast. A return toward a common level can produce this pattern without any adverse response to repetition.
+\paragraph{Scores differed before the action.}
+In S01, S05 and S09 the mean score before a repeat was $-0.1435$, compared with $-0.1609$ before a switch. After feedback the gap narrowed, with means of $-0.1509$ and $-0.1482$ (\cref{fig:probe}B). The repeat-minus-switch gap therefore changed from $+0.0174$ to $-0.0027$ SD. Subtracting the former from the latter gives the primary contrast of $-0.0201$ SD. All three sessions showed a positive gap before choice. Only S09 retained a positive gap after feedback.
+
+\paragraph{One session illustrates both results.}
+S05 ended $0.0899$ SD above its first score. Its repeats also had a positive mean change, but switches gained more (\cref{tab:mixed}). The total rise sums changes across both actions. The contrast compares their means.
 
 \newpage
+\paragraph{Why press 4 matters (post hoc).}
+Scores rose in all ten sessions from free press 3 to 4. All seven constant sessions repeated (mean $+0.0251$ SD), while all three mixed sessions switched (mean $+0.0475$). In S05 the score rose by $0.0605$ SD as the agent moved from lane 1 to 2. We identified this step after inspecting the trajectories. We excluded only $d_4$ from each mixed session, leaving 15 switches and all 15 repeats. Press 5 still used the actual score at press 4 as its starting value. The pre-choice gap remained positive ($+0.0151$ SD), while the small post-feedback gap changed sign ($+0.0037$ SD). The difference in changes remained negative at $-0.0114$ SD, a 43.5\% reduction in magnitude. With no repeats at press 4 in the mixed sessions, we cannot separate timing from switching there.
+
 \paragraph{Sensitivity and selectivity.}
-The descriptive bootstrap interval for the primary contrast was $[-0.0334,-0.0121]$. With only three sessions it has little resolution. Omitting any one session gave estimates between $-0.0242$ and $-0.0135$. Blocks 23 and 25 yielded $-0.0280$ and $-0.0137$ SD. Yet 117 of 256 shuffled directions produced an absolute contrast at least as large as the valence direction. Agreement across nearby layers gives little evidence that this effect is specific to the intended emotion concepts.
+The primary bootstrap interval was $[-0.0334,-0.0121]$ SD, with little resolution from three sessions. Leaving one session out yielded $-0.0242$ to $-0.0135$. Blocks 23 and 25 yielded $-0.0280$ and $-0.0137$. Yet 117 of 256 shuffled directions gave absolute contrasts at least as large as the valence direction, weakening an emotion-specific interpretation.
 
 \subsection{What changes the policy?}
 \paragraph{Paired visual ablation.}
-We rescored 110 histories after resetting all lamps only in the latest two frames (\cref{fig:views}). The mean probability of selecting the previous lane fell from 85.01\% to 35.05\%, with decreases in nine of ten session averages. These are probabilities at fixed histories. The reset may introduce an unexpected mismatch with prior images.
+Resetting the lamps in the last two frames of 110 fixed histories (\cref{fig:views}) lowered mean repeat probability from 85.01\% to 35.05\%. Nine of ten session means fell. A reset could make the new images inconsistent with earlier feedback.
 
 \paragraph{Guided order check (post hoc).}
-After the first five sessions began with lane 1, we swapped the last two guided presses from $2,1$ to $1,2$ in all ten layouts. We fixed per-lane outcomes and the sampling draw. Originally all ten first choices were 1. After the swap, seven chose 1, three chose 3 and none chose the new last lane 2. Mean probability of lane 1 fell from 99.95\% to 71.89\%. This one-decision test rules out simple copying here, but order and camera pose changed together.
+After five sessions began with lane 1, we swapped the last guided pair from $2,1$ to $1,2$ in all ten layouts, preserving per-lane outcomes and the first sampling draw. All ten original first choices were 1. After the swap seven chose 1, three chose 3 and none copied the new last lane 2. Mean probability of lane 1 fell from 99.95\% to 71.89\%. Order and camera pose changed together.

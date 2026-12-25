@@ -1,12 +1,12 @@
 \section{Failures and limitations}
-\paragraph{The behavior left few comparisons.}
-In seven sessions the agent never changed lanes. Lane 1 was always red, leftmost and listed first. A follow-up should randomize these mappings independently. Forcing repeats and switches at matched times would help separate repetition from context growth (1,487 to 3,527 tokens).
+\paragraph{Timing and choice are confounded.}
+Lane 1 was always red, leftmost and listed first. Context grew from 1,487 to 3,527 tokens. Recent images and familiarity could affect both scores and choices. Because repeats started higher, regression toward the mean could produce a negative contrast even without an action effect. Future work could randomize lane labels and force repeats or switches at matched histories.
 
-\paragraph{A text direction has limited interpretability in a game.}
-The endings share a scaffold, and some positive endings signal task completion while some negative endings signal obstacles. The probe may capture these features. A multimodal validation set with the same scenes and independently labeled outcomes would test transfer more directly. An exploratory activation intervention was stopped before completion to conserve compute. We exclude its partial outputs. This study provides no evidence for a specific circuit, causal mediation by valence or subjective feelings.
+\paragraph{What the probe measures.}
+The story endings may encode progress or obstacles alongside emotional content. We lack independently rated multimodal outcomes. We stopped an exploratory activation intervention before completion to conserve compute and excluded its partial outputs. The measurements cannot establish a causal role for valence or subjective feelings.
 
 \section{Conclusion}
-Repetition was common, yet almost all of its frequency was predictable from the observed lane counts. The average score rose over long constant-choice runs, but a single repeat brought no larger positive change than a switch in the three comparable sessions. The most pronounced response was to an intervention on visual feedback. For an interactive system, inferring user or agent satisfaction from repeated choices alone would confound preference with interface layout and history.
+Scores rose from first to last press even in sessions with lane changes. In the three mixed sessions, a higher score preceded repeats. That gap largely disappeared after feedback, and the fourth press accounted for much of the contrast in changes. Whether a higher starting score favors repetition remains open.
 
 \section*{Reproducibility checklist}
-The linked repository provides the fixed splits, checkpoint revision, seeds, prompts, environment and checksummed observations. Run \texttt{python src/reproduce.py} for both tables on CPU. The README gives the commands for figures, replay and fresh GPU collection.
+The repository includes fixed splits, prompts, seeds, model revision, environment and archived observations. Run \texttt{python src/reproduce.py} for both tables or \texttt{python src/timing.py} for the temporal comparisons from the recorded CSV alone. The README covers figure generation and replay.
