@@ -1,17 +1,20 @@
 \documentclass{article}
-% Course template. Use the supplied camera-ready option to show the contributor.
+% Use the course template's final option to display the authors.
 \usepackage[final]{neurips_2024}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{hyperref,url,booktabs,amsfonts,nicefrac,microtype,xcolor}
 \usepackage{amsmath,amssymb,graphicx,subcaption,multirow,siunitx,enumitem,cleveref}
 \definecolor{teal}{HTML}{006D71}
-\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={XQSUNgithub},pdftitle={Does repetition signal positive valence?}}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={X.S., Y.M., M.C.},pdftitle={Does repetition signal positive valence? Probing a vision-language agent during free choice}}
 \makeatletter
 \renewcommand{\@noticestring}{Natural Language Processing, CUHK-Shenzhen, Fall 2026. Final project report.}
 \makeatother
 \title{Does repetition signal positive valence?\\Probing a vision--language agent during free choice}
-\author{XQSUNgithub\\[2pt]\small\url{https://github.com/XQSUNgithub/switch-valence}}
+\author{%
+  X.S.\qquad Y.M.\qquad M.C.\\[3pt]
+  {\normalfont The Chinese University of Hong Kong, Shenzhen}\\[1pt]
+  {\normalfont\small\url{https://github.com/XQSUNgithub/switch-valence}}}
 \date{}
 \begin{document}
 \maketitle
@@ -20,7 +23,7 @@
 \end{abstract}
 
 \section{Introduction}
-A rover presses a switch and sees a lamp change color. It presses the same switch again. A person watching might say the rover likes the effect. Yet the last switch is also the one directly in front of the camera, and its number is the most recent action in the context. All three explanations predict the same observable choice. How much can we learn by looking inside the model?
+A rover presses a switch, sees a lamp change color and presses again. Does it like the effect, favor the switch in front of its camera or copy the most recent digit in its prompt? All three explanations predict the same choice. Can the model's activations help distinguish them?
 
 We study a narrow version of this question in a four-switch task with no external reward or specified outcome. We ask whether an action that repeats the last choice is followed by a more positive change along a direction learned from emotional narratives. We separately ask whether the score is already higher \emph{before} that choice. This distinction matters because a signal that precedes an action and a signal that follows a visual outcome play different explanatory roles.
 
@@ -33,7 +36,7 @@ We contribute a live physical simulation with first-person observations, a fixed
 \paragraph{Emotion concepts and probes.}
 \citet{sof} extract emotion directions from narratives in Claude Sonnet 4.5 and test how interventions on those directions affect outputs. We adapt their story-based extraction to an open vision--language model and test its transfer to a different input distribution. We use fewer concepts, controlled endings and a specified positive-minus-negative contrast. Our main analysis uses a single signed direction and observational readouts. \citet{hewitt} motivate control tasks to assess probe selectivity, while \citet{elazar} distinguish decodability from causal use. Accordingly, we compare the signed direction with shuffled contrasts and treat changes to the images as interventions on inputs only.
 
-\section{Task and method}
+\section{Task and method}\label{sec:method}
 \subsection{The four-switch task}
 We attached a simulated rover with two front bumpers and contact sensors to a Clawblox Mesa Island scene. Lanes 1 to 4 were red, yellow, blue and purple. The agent selected a lane. A controller moved sideways, drove forward until contact and backed away. The physics engine triggered each lamp on bumper contact. We used a perspective renderer at the rover's fixed eye pose relative to the chassis. The two views at contact and retreat include a panel showing current and recent contacts. The policy received the action numbers and these views, with no world coordinates, rule labels or overhead images.
 
@@ -76,12 +79,16 @@ Independent uniform actions repeat with probability $1/4$. A second baseline shu
 \input{findings}
 \input{discussion}
 \section*{Contribution Statement}
-XQSUNgithub (100\% of the human contribution) proposed the hypothesis about repetition and affect, selected Qwen3-VL and the switch task, and specified the narrative probe and pilot scope.
+\textbf{X.S.} formulated the hypothesis that repetition signals positive valence, designed the four-switch task and defined the probe using emotional narratives (\Cref{sec:method}).
+
+\textbf{Y.M.} analyzed repeat rates against uniform and count-preserving baselines and tested how resetting the lamps changed repeat probabilities at matched histories (\Cref{tab:behavior}).
+
+\textbf{M.C.} compared probe scores before choice and after feedback, assessed sensitivity to excluding the change at press 4 and plotted the results (\Cref{fig:probe} and \Cref{tab:mixed}).
 
 \section*{Generative AI Use Statement}
 OpenAI Codex helped design the protocol, retrieve literature, generate synthetic stories, implement and run the simulation and probes, analyze results, prepare figures, draft and revise the report, and package the repository. Qwen3-VL-8B-Instruct produced the recorded actions and activations. No human affect ratings were collected.
 
-\paragraph{Acknowledgment.} We thank the CUHK-Shenzhen NLP course staff and the maintainers of Clawblox and Qwen.
+\paragraph{Acknowledgment.} We thank the NLP course staff and the Clawblox and Qwen teams.
 \begingroup
 \small
 \setlength{\bibsep}{3pt}

@@ -1,12 +1,12 @@
 \section{Failures and limitations}
 \paragraph{Timing and choice are confounded.}
-Lane 1 was always red, leftmost and listed first. Context grew from 1,487 to 3,527 tokens. Recent images and familiarity could affect both scores and choices. Because repeats started higher, regression toward the mean could produce a negative contrast even without an action effect. Future work could randomize lane labels and force repeats or switches at matched histories.
+Lane 1 was always red, leftmost and listed first. Context grew from 1,487 to 3,527 tokens. Familiarity and recent images could affect both scores and choices. Because repeats started higher, regression toward the mean could produce a negative contrast even without an action effect. Randomizing labels and forcing repeats or switches at matched histories could help separate these effects.
 
 \paragraph{What the probe measures.}
 The story endings may encode progress or obstacles alongside emotional content. We lack independently rated multimodal outcomes. We stopped an exploratory activation intervention before completion to conserve compute and excluded its partial outputs. The measurements cannot establish a causal role for valence or subjective feelings.
 
 \section{Conclusion}
-Scores rose from first to last press even in sessions with lane changes. In the three mixed sessions, a higher score preceded repeats. That gap largely disappeared after feedback, and the fourth press accounted for much of the contrast in changes. Whether a higher starting score favors repetition remains open.
+All ten sessions ended above their first score. In the three mixed sessions, a higher score preceded repeats. The gap largely closed after feedback, and the contrast in changes was sensitive to press 4. Whether a higher starting score favors repetition remains open.
 
-\section*{Reproducibility checklist}
-The repository includes fixed splits, prompts, seeds, model revision, environment and archived observations. Run \texttt{python src/reproduce.py} for both tables or \texttt{python src/timing.py} for the temporal comparisons from the recorded CSV alone. The README covers figure generation and replay.
+\paragraph{Reproducibility.}
+Run \texttt{python src/reproduce.py} for both tables or \texttt{python src/timing.py} for timing alone. The README covers the data, environment, figures and replay.
