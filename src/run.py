@@ -90,7 +90,7 @@ class Instrument:
         return h,self.project(h)
     def project(self,h):
         return np.einsum('bld,kld->blk',h,self.dirs,optimize=True)
-    def frames(self,output,hist):
+    def pair_inputs(self,output,hist,duplicate=False):
         # Only the selected lane and two on-board camera images enter each observation.
         content=[{'type':'text','text':PREFIX}]
         imgs=[]
@@ -105,10 +105,13 @@ class Instrument:
         def load(p):
             with Image.open(p) as im:return im.convert('RGB').resize((288,224),Image.Resampling.LANCZOS)
         factual=[load(f) for f in imgs]
-        ctrl=factual[:-2]+[load(neutral(f)) for f in imgs[-2:]]
+        ctrl=factual if duplicate else factual[:-2]+[load(neutral(f)) for f in imgs[-2:]]
         x=self.proc(text=[prompt,prompt],images=factual+ctrl,padding=True,return_tensors='pt')
         assert x.input_ids.shape[0]==2 and torch.equal(x.input_ids[0],x.input_ids[1])
         assert x.image_grid_thw.shape[0]==4*len(hist)
+        return x
+    def frames(self,output,hist):
+        x=self.pair_inputs(output,hist)
         h,probs=self.forward(x)
         return self.project(h),probs,h[:,LAYER-1].copy(),int(x.input_ids.shape[-1])
 
