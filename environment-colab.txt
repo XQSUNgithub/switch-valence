@@ -1,0 +1,17 @@
+# Observed Colab runtime. Python 3.13.18, Linux x86_64, CUDA 13.0, NVIDIA A100-SXM4-40GB.
+# This file records the hosted image for provenance. Use requirements.txt on Colab.
+# The runtime reported cv2.__version__ 4.14.0. Use opencv-contrib-python==4.14.0.94 alone
+# in a fresh environment. The hosted image had three overlapping OpenCV distributions.
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
+triton==3.8.0
+transformers==4.57.6
+accelerate==1.12.0
+numpy==2.4.6
+Pillow==13.0.0
+huggingface-hub==0.36.0
+safetensors==0.7.0
+tokenizers==0.22.2
+opencv-python==5.1.0.95
+opencv-python-headless==5.1.0.95
+opencv-contrib-python==4.14.0.94
