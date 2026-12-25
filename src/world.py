@@ -18,9 +18,11 @@ def engine():
     exe=Path(os.getenv('CLAWBLOX',ROOT/'.bin/clawblox')).resolve()
     if not exe.exists():
         exe.parent.mkdir(parents=True,exist_ok=True)
-        with urlopen('https://releases.clawblox.com/0.1.5/'+target+'/clawblox',timeout=90) as r:
-            buf=r.read()
-        assert hashlib.sha256(buf).hexdigest()==HASH[target]
+        # urllib's default user agent received an HTTP error from the CDN on Colab.
+        url='https://releases.clawblox.com/0.1.5/'+target+'/clawblox'
+        buf=subprocess.check_output(['curl','-fsSL','--retry','3','--max-time','150',url])
+        if hashlib.sha256(buf).hexdigest()!=HASH[target]:
+            raise ValueError('Downloaded Clawblox binary failed checksum verification')
         exe.write_bytes(buf)
         exe.chmod(0o755)
     if hashlib.sha256(exe.read_bytes()).hexdigest()!=HASH[target]:
