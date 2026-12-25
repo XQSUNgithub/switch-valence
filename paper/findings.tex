@@ -1,0 +1,82 @@
+\section{Results and analysis}
+\subsection{Most repeats came from sessions with a single choice}
+Of the 120 free actions, 104 selected lane 1. Lanes 2, 3 and 4 received 3, 8 and 5 presses, respectively. The model repeated on 92 of 110 adjacent pairs, including 40 of 50 pairs within the first six free choices. The first free press has no free predecessor. We therefore exclude it from repeat counts while including it in action totals.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.97\linewidth]{choices.pdf}
+\caption{Each row is a fresh session. A shows the lane number at every free choice. B compares the probability assigned to the previous lane at the same eleven decisions. Only factual images determined the executed trajectory. In S01 the two means nearly coincide.}
+\label{fig:choices}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Two behavioral baselines and a paired visual control. The top rows concern sampled actions or their expected frequency. The lower rows average model probabilities over matched decision histories. Intervals resample ten sessions. Differences are in percentage points (pp).}
+\label{tab:behavior}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Estimate & 95\% interval \\
+\midrule
+Uniform independent choice & 25.00\% & analytical \\
+Reordered with counts fixed & 81.67\% & [61.97, 100.00]\% \\
+Observed repeats ($92/110$) & 83.64\% & [64.55, 100.00]\% \\
+Observed minus reordered & $+1.97$ pp & $[-0.91,6.36]$ pp \\
+\midrule
+Repeat probability with factual images & 85.01\% & [68.45, 98.19]\% \\
+Repeat probability with lamps reset & 35.05\% & [25.74, 46.03]\% \\
+Factual minus reset & $+49.96$ pp & $[32.73,65.34]$ pp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Seven sessions selected lane 1 on every free press (\cref{fig:choices}). Those sessions alone supply 77 of the 92 repeats. Every permutation of an all-1 sequence has exactly eleven repeats. Once the baseline preserves each session's lane counts, the excess over chance falls to 1.97 percentage points (\cref{tab:behavior}). The large gap from uniform choice primarily describes concentration on a particular lane. The reordering baseline conditions on that concentration and cannot explain how it arose.
+
+\paragraph{Feedback rules.}
+The fixed, alternating, cycling and random switches received 30, 42, 11 and 37 presses. Given a subsequent choice, the model returned to these switches 22/27, 35/38, 5/11 and 30/34 times. Layouts varied, but a session's dominant lane could supply almost all observations for a rule. These pooled rates cannot identify a preference for predictability.
+
+\subsection{A rising trajectory and a repeat advantage are different tests}
+\paragraph{Text calibration.}
+At block 24 the signed probe classified 32/32 test narratives correctly (AUC 1.00). The median AUC of the 256 shuffled directions was 0.525. Twelve also attained 1.00, consistent with the limited number of independent endings. One-versus-rest AUC ranged from 0.978 for disappointment to 1.00 for the other five concepts. This validates separation on the constructed text set only.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.97\linewidth]{probe.pdf}
+\caption{Block 24 projections in units of the signed training-text standard deviation (SD). A shows the seven constant-choice sessions and their mean (dark line). B shows within-session repeat-minus-switch differences for S01, S05 and S09 (dots), with equal-weight means (diamonds). The two panels use disjoint groups.}
+\label{fig:probe}
+\end{figure}
+
+\paragraph{When every action repeats.}
+In a post hoc description of the seven constant-choice sessions, the mean score rose from $-0.177$ after press 1 to $-0.128$ after press 12. Every session ended higher, with mean change $+0.0495$ SD. None increased monotonically. Of the 77 steps, 42 increased and 35 decreased. S02, for example, dropped from $-0.174$ to $-0.199$ and then rose to $-0.155$ while selecting the same switch. In these runs the number of repeats and time in the session are inseparable.
+
+\begin{table}[ht]
+\centering
+\caption{The primary comparison uses only sessions with both event types. Each row gives mean changes in text SD. The last row weights sessions equally. Counts are pooled.}
+\label{tab:mixed}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Session & Repeats & Switches & Repeat change & Switch change & Difference \\
+\midrule
+S01 & 2 & 9 & $-0.0224$ & $+0.0110$ & $-0.0334$ \\
+S05 & 5 & 6 & $+0.0016$ & $+0.0137$ & $-0.0121$ \\
+S09 & 8 & 3 & $-0.0016$ & $+0.0133$ & $-0.0149$ \\
+\midrule
+Overall & 15 & 18 & $-0.0075$ & $+0.0127$ & $-0.0201$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{When both actions occur.}
+Before a repeat the score was on average $0.0174$ SD higher than before a switch in the three mixed sessions. After feedback, that difference was $-0.0027$ SD (\cref{fig:probe}). The primary difference in changes was $-0.0201$ SD (\cref{tab:mixed}). Subtracting the higher starting value accounts for much of the negative change contrast. A return toward a common level can produce this pattern without any adverse response to repetition.
+
+\newpage
+\paragraph{Sensitivity and selectivity.}
+The descriptive bootstrap interval for the primary contrast was $[-0.0334,-0.0121]$. With only three sessions it has little resolution. Omitting any one session gave estimates between $-0.0242$ and $-0.0135$. Blocks 23 and 25 yielded $-0.0280$ and $-0.0137$ SD. Yet 117 of 256 shuffled directions produced an absolute contrast at least as large as the valence direction. Agreement across nearby layers gives little evidence that this effect is specific to the intended emotion concepts.
+
+\subsection{What changes the policy?}
+\paragraph{Paired visual ablation.}
+We rescored 110 histories after resetting all lamps only in the latest two frames (\cref{fig:views}). The mean probability of selecting the previous lane fell from 85.01\% to 35.05\%, with decreases in nine of ten session averages. These are probabilities at fixed histories. The reset may introduce an unexpected mismatch with prior images.
+
+\paragraph{Guided order check (post hoc).}
+After the first five sessions began with lane 1, we swapped the last two guided presses from $2,1$ to $1,2$ in all ten layouts. We fixed per-lane outcomes and the sampling draw. Originally all ten first choices were 1. After the swap, seven chose 1, three chose 3 and none chose the new last lane 2. Mean probability of lane 1 fell from 99.95\% to 71.89\%. This one-decision test rules out simple copying here, but order and camera pose changed together.

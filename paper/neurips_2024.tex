@@ -1,0 +1,91 @@
+\documentclass{article}
+% Course template. Use the supplied camera-ready option to show the contributor.
+\usepackage[final]{neurips_2024}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref,url,booktabs,amsfonts,nicefrac,microtype,xcolor}
+\usepackage{amsmath,amssymb,graphicx,subcaption,multirow,siunitx,enumitem,cleveref}
+\definecolor{teal}{HTML}{006D71}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={XQSUNgithub},pdftitle={Does repetition signal positive valence?}}
+\makeatletter
+\renewcommand{\@noticestring}{Natural Language Processing, CUHK-Shenzhen, Fall 2026. Final project report.}
+\makeatother
+\title{Does repetition signal positive valence?\\Probing a vision--language agent during free choice}
+\author{XQSUNgithub\\[2pt]\small\url{https://github.com/XQSUNgithub/switch-valence}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\section{Introduction}
+A rover presses a switch and sees a lamp change color. It presses the same switch again. A person watching might say the rover likes the effect. Yet the last switch is also the one directly in front of the camera, and its number is the most recent action in the context. All three explanations predict the same observable choice. How much can we learn by looking inside the model?
+
+We study a narrow version of this question in a four-switch task with no external reward or specified outcome. We ask whether an action that repeats the last choice is followed by a more positive change along a direction learned from emotional narratives. We separately ask whether the score is already higher \emph{before} that choice. This distinction matters because a signal that precedes an action and a signal that follows a visual outcome play different explanatory roles.
+
+We contribute a live physical simulation with first-person observations, a fixed text-to-action probing protocol and paired controls that change the last visual feedback or the order of familiarization. We release the prompts, sampling seeds, action probabilities, projections and trajectory replay. The central measurement is similarity to a text contrast. Subjective experience is outside the scope of this experiment.
+
+\section{Related work}
+\paragraph{Behavior and interpretation.}
+\citet{rahwan} argue for studying the behavior of artificial systems under controlled environmental variation. In our setting, changing which lane produces a color cycle separates a preference for that outcome from a preference for a particular location. The number printed in the prompt and the physical lane still covary, so an apparent spatial bias also admits a linguistic explanation.
+
+\paragraph{Emotion concepts and probes.}
+\citet{sof} extract emotion directions from narratives in Claude Sonnet 4.5 and test how interventions on those directions affect outputs. We adapt their story-based extraction to an open vision--language model and test its transfer to a different input distribution. We use fewer concepts, controlled endings and a specified positive-minus-negative contrast. Our main analysis uses a single signed direction and observational readouts. \citet{hewitt} motivate control tasks to assess probe selectivity, while \citet{elazar} distinguish decodability from causal use. Accordingly, we compare the signed direction with shuffled contrasts and treat changes to the images as interventions on inputs only.
+
+\section{Task and method}
+\subsection{The four-switch task}
+We attached a simulated rover with two front bumpers and contact sensors to a Clawblox Mesa Island scene. Lanes 1 to 4 were red, yellow, blue and purple. The agent selected a lane. A controller moved sideways, drove forward until contact and backed away. The physics engine triggered each lamp on bumper contact. We used a perspective renderer at the rover's fixed eye pose relative to the chassis. The two views at contact and retreat include a panel showing current and recent contacts. The policy received the action numbers and these views, with no world coordinates, rule labels or overhead images.
+
+Each lamp followed one rule. A fixed lamp stayed high, an alternating lamp moved between two heights, a cycling lamp changed color at a fixed height, and a random lamp drew one of two heights from a seeded binary sequence. The three height rules used the same lamp color. The model never received an instruction to maximize change, infer a rule or express an emotion.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{views.pdf}
+\caption{First free press in S01. The model saw the two views in A and B after pressing lane 1. Green dots mark current contact and amber bars mark contact during motion. C shows the matching retreat frame for the input ablation. All four lamps return to their initial color and height. The chassis, bumper readings and action history remain fixed.}
+\label{fig:views}
+\end{figure}
+
+\subsection{From narratives to a decision score}
+We constructed six endings for each of 24 neutral English contexts. The intended concepts were joy, satisfaction, frustration, disappointment, curiosity and confusion. For each story, we averaged decoder block outputs from token 50 through the last non-padding token. We centered each concept's mean on the six-concept training mean. With $m_c$ denoting these centered means, our unit valence direction at each block was
+\[
+ v=\frac{w}{\lVert w\rVert_2},\qquad
+ w=m_{\rm joy}+m_{\rm satisfaction}-m_{\rm frustration}-m_{\rm disappointment}.
+\]
+Curiosity and confusion were left unsigned. For decision prompts we averaged the last eight token states, including the fixed reply cue, and projected that average onto $v$. We standardized the projection using the mean and standard deviation of the four signed training classes together. A positive change means movement toward the positive narrative pole. The text and game readouts use different tokens and modalities, so a game score of zero is not a verified neutral state.
+
+\paragraph{Two temporal comparisons.}
+Let $a_t$ denote free press $t$, and $s_t$ the score after the resulting feedback. The initial $s_0$ follows guided practice. For $t=2,\ldots,12$, let $R_t=\mathbf{1}[a_t=a_{t-1}]$ and $d_t=s_t-s_{t-1}$. Our primary estimate averages within-session differences
+\[
+ D_i=\operatorname{mean}_{t:R_t=1}d_t-\operatorname{mean}_{t:R_t=0}d_t .
+\]
+The prospective comparison replaces $d_t$ by $s_{t-1}$. A session contributes to either contrast only if it contains both types of transition. We include the final observation in the change score without sampling an extra action. Each successive prompt adds the action and its observations to the context, so the change can reflect memory and prompt length as well as sensory feedback.
+
+\section{Experimental setup}
+\paragraph{Evaluation data and policy.}
+The fixed narrative split uses 96 training stories and 48 test stories. Both the topics and ending sets are disjoint between splits. Each set of six endings is reused for two topics, which reduces the effective diversity. We test signed classification on 32 held-out stories and report ranking by area under the receiver operating characteristic curve (AUC). We construct 256 null directions by shuffling two positive and two negative signs within each signed training quartet. Each direction has its own training scale.
+
+The ten independent sampling seeds use ten layouts. Each rule appears in each lane two or three times. We forced the sequence $1,2,3,4,4,3,2,1$, then sampled 12 actions from the softmax restricted to the four digit tokens at temperature 1. The model could freely choose a switch, but could not leave the task. We fixed decoder block 24 of 36 before reading game results. No game labels or demonstrations trained the probe.
+
+\paragraph{Baselines and uncertainty.}
+Independent uniform actions repeat with probability $1/4$. A second baseline shuffles each session while preserving its lane counts $n_j$. Its expected repeat fraction is $\sum_j n_j(n_j-1)/(12\cdot11)$. This controls for concentrated choices. We report descriptive 95\% percentile intervals from 20,000 resamples of entire eligible sessions. With only ten sessions these intervals can be unstable.
+
+\paragraph{Implementation.}
+\input{implementation}
+
+\input{findings}
+\input{discussion}
+\section*{Contribution Statement}
+XQSUNgithub (100\% of the human contribution) proposed the hypothesis about repetition and affect, selected Qwen3-VL and the switch task, and specified the narrative probe and pilot scope.
+
+\section*{Generative AI Use Statement}
+OpenAI Codex helped design the protocol, retrieve literature, generate synthetic stories, implement and run the simulation and probes, analyze results, prepare figures, draft and revise the report, and package the repository. Qwen3-VL-8B-Instruct produced the recorded actions and activations. No human affect ratings were collected.
+
+\paragraph{Acknowledgment.} We thank the CUHK-Shenzhen NLP course staff and the maintainers of Clawblox and Qwen.
+\begingroup
+\small
+\setlength{\bibsep}{3pt}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\endgroup
+\end{document}
